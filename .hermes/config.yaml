@@ -1,0 +1,93 @@
+# Hermes Agent model routing — OpenCode Go
+#
+# Secrets live in ~/.hermes/.env, never here:
+#   OPENCODE_GO_API_KEY=...
+#
+# Requires Hermes >= 0.21.6 (OpenCode Go session header); 0.22.6+ recommended.
+# Validate with: hermes config check && hermes doctor
+
+model:
+  provider: opencode-go
+  default: kimi-k3.1-pro
+
+fallback_model:
+  provider: opencode-go
+  model: glm-5.4
+
+auxiliary:
+  vision:
+    provider: opencode-go
+    model: gemini-4-argon
+    reasoning_effort: low
+    timeout: 120
+  compression:
+    provider: opencode-go
+    model: glm-5.3-flash
+    reasoning_effort: low
+    timeout: 300
+  title_generation:
+    provider: opencode-go
+    model: claude-haiku-5-5
+    reasoning_effort: none
+  approval:
+    provider: opencode-go
+    model: claude-haiku-5-5
+    reasoning_effort: none
+  skills_hub:
+    provider: opencode-go
+    model: qwen3.8-flash
+    reasoning_effort: none
+  curator:
+    provider: opencode-go
+    model: deepseek-v4.1-flash
+    reasoning_effort: low
+  triage_specifier:
+    provider: opencode-go
+    model: deepseek-v4.1-flash
+    reasoning_effort: low
+  kanban_decomposer:
+    provider: opencode-go
+    model: glm-5.4
+    reasoning_effort: high
+  profile_describer:
+    provider: opencode-go
+    model: hy4-flash
+  session_search:
+    provider: opencode-go
+    model: glm-5.3-flash
+  mcp:
+    provider: opencode-go
+    model: qwen3.8-flash
+  voice_chat:
+    provider: opencode-go
+    model: gemini-4-argon
+    reasoning_effort: low
+  tts_audio_tags:
+    provider: opencode-go
+    model: gemini-4-argon
+  background_review:
+    provider: opencode-go
+    model: deepseek-v4.1-flash
+
+delegation:
+  provider: opencode-go
+  model: deepseek-v4.1-flash
+  reasoning_effort: high
+
+moa:
+  default_preset: quality
+  presets:
+    quality:
+      reference_models:
+        - provider: opencode-go
+          model: deepseek-v4-pro
+          reasoning_effort: high
+        - provider: opencode-go
+          model: qwen4-max
+          reasoning_effort: high
+      aggregator:
+        provider: opencode-go
+        model: kimi-k3.1-pro
+        reasoning_effort: high
+      fanout: user_turn
+      enabled: true
